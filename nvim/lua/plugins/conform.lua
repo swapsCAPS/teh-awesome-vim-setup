@@ -4,6 +4,7 @@ return {
   opts = function()
     local opts = {
       formatters_by_ft = {
+        jq = { "jqfmt", "trim_whitespace" },
         lua = { "stylua" },
         -- Conform will run multiple formatters sequentially
         python = { "black" },
@@ -29,6 +30,8 @@ return {
       end,
       -- log_level = vim.log.levels.DEBUG, -- Use `:ConformInfo` to see the location of the log file.
       formatters = {
+        -- Not built into conform; installed with `brew install jqfmt`.
+        jqfmt = { command = "jqfmt", stdin = true },
         prettier = function()
           return {
             -- Only run formatter if prettier config is found in project
